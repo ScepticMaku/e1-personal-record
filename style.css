@@ -1,0 +1,35 @@
+:root {
+  --bg-primary: #17153B;
+  --bg-secondary: #f1f1f1;
+  --bg-header: #2E236C;
+  --text-label: 14px;
+  --fg-primary: #f1f1f1;
+  --fg-secondary: #292929;
+  --bg-button: #433D8B;
+}
+
+* {margin: 0;padding: 0;box-sizing: border-box;font-family: "Rubik", sans-serif;}
+body {background: var(--bg-primary);color: var(--fg-primary);}
+main {margin: 0 auto;width: 1180px;height: 100vh;margin-top: 20px;}
+input[type=text] {height: 24px;}
+.title {text-align: center;padding-bottom: 20px;}
+.form {width: 100%;min-height: 500px;background: var(--bg-secondary);color: var(--fg-secondary);}
+.ss-form-header, .part-one-title, .personal-data-header, .beneficiaries-header, .for-self-employed-header, .certification-header {display: flex;justify-content: center;align-items: center;text-align: center;font-size: var(--text-header);background: var(--bg-header);color: var(--fg-primary);padding: 10px;}
+.personal-data-content {display: grid;grid-template-columns: 50% 50%;}
+.personal-data-left, .personal-data-right {display: grid;grid-gap: 10px;grid-template-columns: auto 50%;padding: 10px;}
+.ss-form-fields, .personal-data-left-fields, .beneficiaries-fields, .for-self-employed-fields, .non-working-spouse-fields, .certification-fields {display: grid;grid-gap: 10px;}
+.personal-data-left-field {padding-top: 3px;}
+.personal-data-left-field input {height: 24px;width: 100%}
+.personal-data-left-checkboxes, .ss-form-radio {display: grid;grid-template-columns: 50% 50%;align-items: center;}
+.personal-data-left-checkboxes div, .ss-form-radio div {width: 100%;display: grid;grid-template-columns: 16px auto;grid-gap: 5px;}
+.ss-form-content, .beneficiaries-content, .for-self-employed-content, .certification-content {display: grid;grid-gap: 10px;grid-template-columns: auto 50%;padding: 10px;}
+.beneficiaries-content input {height: 24px;width: 100%;}
+.children-fields, .other-beneficiary-fields{display: grid;gap: 5px;}
+.children-field, .other-beneficiary-field {display: flex;align-items: center;}
+.children-field label, .other-beneficiary-field label {padding-right: 5px;position: relative;margin-left: -20px;}
+.children-dob-field, .other-beneficiary-dob-field, .other-beneficiary-relationship-field {display: flex;padding-top: 5px;}
+.children-dob-field label, .other-beneficiary-dob-field label {width: 97px;position: relative;margin-left: -95px;}
+.children-input-field, .other-beneficiary-input-field {display: flex;gap: 5px;width: 100%;}
+.hidden {display: none;}
+.submit-field {display: flex;justify-content: flex-end;}
+.submit-field input {margin: 10px; padding: 10px 20px 10px 20px;border: none;background: var(--bg-button);color: var(--fg-primary);border-radius: 5px;font-size: 18px;cursor: pointer;}
