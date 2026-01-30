@@ -3,6 +3,7 @@ const homeAddressFields = document.getElementById("home-address-fields");
 const sameWithHome = document.getElementById("same-with-home");
 const submitButton = document.getElementById("submit-button");
 
+/*
 const lastNameField = document.getElementById("last-name");
 const firstNameField = document.getElementById("first-name");
 const dobField = document.getElementById("date-of-birth");
@@ -23,6 +24,7 @@ const haProvinceField = document.getElementById("ha-province");
 const haCountryField = document.getElementById("ha-country");
 const phoneNumberField = document.getElementById("phone-number");
 const emailAddressField = document.getElementById("email-address");
+*/
 
 sameWithHome.addEventListener("click", function () {
   let isChecked = sameWithHome.checked;
@@ -36,6 +38,7 @@ sameWithHome.addEventListener("click", function () {
   }
 });
 
+/*
 function validateForm() {
   if (isEmpty(lastNameField.value)) {
     alert("Last name field must not be empty.");
@@ -190,3 +193,4 @@ function validateEmail(email) {
   input.value = email;
   return input.checkValidity();
 }
+*/

@@ -1,17 +1,53 @@
+<?php
+
+session_start();
+// Declare the error messages in session as variables here
+
+$lastNameErr = $_SESSION['lastNameErr'];
+$firstNameErr = $_SESSION['firstNameErr'];
+$dobErr = $_SESSION['dobErr'];
+$sexErr = $_SESSION['sexErr'];
+$civilStatusErr = $_SESSION['civilStatusErr'];
+$nationalityErr = $_SESSION['nationalityErr'];
+$cityErr = $_SESSION['cityErr'];
+$provinceErr = $_SESSION['provinceErr'];
+$homeBarangayErr = $_SESSION['homeBarangayErr'];
+$homeCityErr = $_SESSION['homeCityErr'];
+$homeProvinceErr = $_SESSION['homeProvinceErr'];
+$phoneNumberErr = $_SESSION['phoneNumberErr'];
+$emailErr = $_SESSION['emailErr'];
+
+session_destroy();
+
+?>
 <!DOCTYPE html>
 <html>
 <head>
-  <title>E-1 Personal Record</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Register</title>
+  <link rel="stylesheet" href="../style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
 </head>
 <body>
   <main>
+    <a href="../index.php">Home</a>
+      <!--
+      <div class="success-message-container">
+        <?php
+          if($successMessage) {
+            ?>
+          <h1 style="color: #3ef600;"><?php echo $successMessage ?></h1>
+          <?php
+          }
+        ?>
+      </div>
+      -->
     <div class="form">
-      <form action="backend.php" method="post" enctype="multipart/form-data" onsubmit="return validateForm()"> 
+      <form action="../controllers/add-record.php"  method="post" enctype="multipart/form-data"> 
+        
         <div class="personal-data">
+          
           <div class="part-one-title">
             <h3>PART I. TO BE FILLED OUT BY THE REGISTRANT</h3>
           </div>
@@ -20,55 +56,117 @@
           </div>
           <div class="personal-data-content">
             <div class="personal-data-left">
-              <h2>SS Number</h2>
+              <div>
+                <h2>SS Number</h2>
+              </div>
               <div class="personal-data-left-field">
                 <input type="text" id="ss-number" name="ss-number" />
               </div>
               <h2>Name</h2>
               <div class="personal-data-left-fields">
-                <input type="text" id="last-name" name="last-name" placeholder="Last name" />
-                <input type="text" id="first-name" name="first-name" placeholder="First name" />
+                <div class="required-fields">
+                    <div>
+                      <span class="required" id="required">*</span>
+                      <?php 
+                      if($lastNameErr) {
+                      ?>
+                      <span class="required"><?php echo $lastNameErr?></span> 
+                      <?php
+                      }
+                      ?>
+                    </div>
+                    <input type="text" id="last-name" name="last-name" placeholder="Last name" />
+                </div>
+                <div class="required-fields">
+                  <div>
+                    <span class="required" id="required">*</span>
+                      <?php 
+                      if($firstNameErr) {
+                      ?>
+                      <span class="required"><?php echo $firstNameErr?></span> 
+                      <?php
+                      }
+                      ?>
+                  </div>
+                  <input type="text" id="first-name" name="first-name" placeholder="First name" />
+                </div>
                 <input type="text" id="middle-name" name="middle-name" placeholder="Middle name" />
                 <input type="text" id="suffix" name="suffix" placeholder="Suffix e.g. 'Jr.'" />
               </div>
               <h2>Date of birth</h2>
               <div class="personal-data-left-field">
-                <input type="date" id="date-of-birth" name="date-of-birth" />
+                <div class="required-fields">
+                  <div>
+                    <span class="required" id="required">*</span>
+                      <?php 
+                      if($dobErr) {
+                      ?>
+                      <span class="required"><?php echo $dobErr?></span> 
+                      <?php
+                      }
+                      ?>
+                  </div>
+                  <input type="date" id="date-of-birth" name="date-of-birth" />
+                </div>
               </div>
               <h2>Sex</h2>
-              <div class="personal-data-left-checkboxes">
-                <div>
-                  <input type="radio" id="male" name="sex" value="Male" />
-                  <label for="gender">Male</label>
-                </div>
-                <div>
-                  <input type="radio" id="female" name="sex" value="Female" />
-                  <label for="gender">Female</label>
-                </div>
+              <div class="required-fields">
+                  <div>
+                    <span class="required" id="required">*</span>
+                      <?php 
+                      if($sexErr) {
+                      ?>
+                      <span class="required"><?php echo $sexErr ?></span> 
+                      <?php
+                      }
+                      ?>
+                  </div>
+                  <div class="personal-data-left-checkboxes">
+                    <div>
+                      <input type="radio" id="male" name="sex" value="Male" />
+                      <label for="gender">Male</label>
+                    </div>
+                    <div>
+                      <input type="radio" id="female" name="sex" value="Female" />
+                      <label for="gender">Female</label>
+                    </div>
+                  </div>
               </div>
               <h2>Civil Status</h2>
-              <div class="personal-data-left-checkboxes">
-                <div> <input type="radio" id="single" name="civil-status-radio" value="Single" />
-                  <label for="single">Single</label>
+                <div class="required-fields">
+                  <div>
+                    <span class="required" id="required">*</span>
+                      <?php 
+                      if($civilStatusErr) {
+                      ?>
+                      <span class="required"><?php echo $civilStatusErr ?></span> 
+                      <?php
+                      }
+                      ?>
+                  </div>
+                  <div class="personal-data-left-checkboxes">
+                    <div> <input type="radio" id="single" name="civil-status-radio" value="Single" />
+                      <label for="single">Single</label>
+                    </div>
+                    <div>
+                      <input type="radio" id="married" name="civil-status-radio" value="Married" />
+                      <label for="married">Married</label>
+                    </div>
+                    <div>
+                      <input type="radio" id="widowed" name="civil-status-radio" value="Widowed" />
+                      <label for="widowed">Widowed</label>
+                    </div>
+                    <div>
+                      <input type="radio" id="legally-separated" name="civil-status-radio" value="Legally Separated" />
+                      <label for="legally-separated">Legally Separated</label>
+                    </div>
+                    <div>
+                      <input type="radio" id="others" name="civil-status-radio" value="Others" />
+                      <label for="others">Others</label>
+                    </div>
+                    <input type="text" id="civil-status-field" name="civil-status-field" />
+                  </div>
                 </div>
-                <div>
-                  <input type="radio" id="married" name="civil-status-radio" value="Married" />
-                  <label for="married">Married</label>
-                </div>
-                <div>
-                  <input type="radio" id="widowed" name="civil-status-radio" value="Widowed" />
-                  <label for="widowed">Widowed</label>
-                </div>
-                <div>
-                  <input type="radio" id="legally-separated" name="civil-status-radio" value="Legally Separated" />
-                  <label for="legally-separated">Legally Separated</label>
-                </div>
-                <div>
-                  <input type="radio" id="others" name="civil-status-radio" value="Others" />
-                  <label for="others">Others</label>
-                </div>
-                <input type="text" id="civil-status-field" name="civil-status-field" />
-              </div>
               <div>
                 <h2>Tax Identification Number</h2>
                 <p>(if any)</p>
@@ -78,7 +176,19 @@
               </div>
               <h2>Nationality</h2>
               <div class="personal-data-left-field">
-                <input type="text" id="nationality" name="nationality" />
+                <div class="required-fields">
+                  <div>
+                    <span class="required" id="required">*</span>
+                    <?php 
+                    if($nationalityErr) {
+                    ?>
+                    <span class="required"><?php echo $nationalityErr?></span> 
+                    <?php
+                    }
+                    ?>
+                  </div>
+                  <input type="text" id="nationality" name="nationality" />
+                </div>
               </div>
               <h2>Religion</h2>
               <div class="personal-data-left-field">
@@ -87,13 +197,37 @@
               <div>
                 <h2>Place of Birth</h2>
                 <div>
-                  <input type="checkbox" id="same-with-home" name="same-with-home" />
+                    <input type="checkbox" id="same-with-home" name="same-with-home" />
                   <label for="same-with-home">Same with Home Address?</label>
                 </div>
               </div>
               <div class="personal-data-left-fields">
-                <input type="text" id="pob-city" name="pob-city" placeholder="City/Municipality e.g., City of Talisay" />
-                <input type="text" id="pob-province" name="pob-province" placeholder="Province" />
+                <div class="required-fields">
+                    <div>
+                      <span class="required" id="required">*</span>
+                      <?php 
+                      if($cityErr) {
+                      ?>
+                      <span class="required"><?php echo $cityErr?></span> 
+                      <?php
+                      }
+                      ?>
+                    </div>
+                    <input type="text" id="pob-city" name="pob-city" placeholder="City/Municipality e.g., City of Talisay" />
+                </div>
+                <div class="required-fields">
+                    <div>
+                      <span class="required" id="required">*</span>
+                      <?php 
+                      if($provinceErr) {
+                      ?>
+                      <span class="required"><?php echo $provinceErr?></span> 
+                      <?php
+                      }
+                      ?>
+                    </div>
+                    <input type="text" id="pob-province" name="pob-province" placeholder="Province" />
+                </div>
                 <label>(if born outside Philippines enter country instead of province)</label>
                 <input type="text" id="pob-country" name="pob-country" placeholder="Country" />
               </div>
@@ -103,29 +237,89 @@
                   <h2>Home Address</h2>
               </div>
               <div class="personal-data-left-fields" id="home-address-fields">
-                <input type="text" id="ha-unitno-and-bldg-name" name="ha-unino-and-bldg-name" placeholder="RM./FLR./UNIT NO. & BLDG. NAME" />
+                <input type="text" id="ha-unitno-and-bldg-name" name="ha-unitno-and-bldg-name" placeholder="RM./FLR./UNIT NO. & BLDG. NAME" />
                 <input type="text" id="ha-houselot-and-blkno" name="ha-houselot-and-blkno" placeholder="HOUSE/LOT & BLK. NO." />
                 <input type="text" id="ha-street-name" name="ha-street-name" placeholder="Street Name" />
                 <input type="text" id="ha-subdivision" name="ha-subdivision" placeholder="Subdivision" />
-                <input type="text" id="ha-barangay" name="ha-barangay" placeholder="Barangay/District/Locality" />
-                <input type="text" id="ha-city" name="ha-city" placeholder="City/Municipality e.g., City of Talisay" />
-                <input type="text" id="ha-province" name="ha-province" placeholder="Province" />
+                <div class="required-fields">
+                    <div>
+                      <span class="required" id="required">*</span>
+                      <?php 
+                      if($homeBarangayErr) {
+                      ?>
+                      <span class="required"><?php echo $homeBarangayErr?></span> 
+                      <?php
+                      }
+                      ?>
+                    </div>
+                    <input type="text" id="ha-barangay" name="ha-barangay" placeholder="Barangay/District/Locality" />
+                </div>
+                <div class="required-fields">
+                    <div>
+                      <span class="required" id="required">*</span>
+                      <?php 
+                      if($homeCityErr) {
+                      ?>
+                      <span class="required"><?php echo $homeCityErr?></span> 
+                      <?php
+                      }
+                      ?>
+                    </div>
+                    <input type="text" id="ha-city" name="ha-city" placeholder="City/Municipality e.g., City of Talisay" />
+                </div>
+                <div class="required-fields">
+                    <div>
+                      <span class="required" id="required">*</span>
+                      <?php 
+                      if($homeProvinceErr) {
+                      ?>
+                      <span class="required"><?php echo $homeProvinceErr?></span> 
+                      <?php
+                      }
+                      ?>
+                    </div>
+                    <input type="text" id="ha-province" name="ha-province" placeholder="Province" />
+                </div>
                 <label>(if born outside Philippines enter country instead of province)</label>
                 <input type="text" id="ha-country" name="ha-country" placeholder="Country" />
               </div>
               <h2>Mobile/Cellphone Number</h2>
               <div class="personal-data-left-field">
-                <input type="text" id="phone-number" name="phone-number" />
+                <div class="required-fields">
+                    <div>
+                      <span class="required" id="required">*</span>
+                      <?php 
+                      if($phoneNumberErr) {
+                      ?>
+                      <span class="required"><?php echo $phoneNumberErr?></span> 
+                      <?php
+                      }
+                      ?>
+                    </div>
+                    <input type="text" id="phone-number" name="phone-number" />
+                </div>
               </div>
               <h2>E-Mail Address</h2>
               <div class="personal-data-left-field">
-                <input type="text" id="email-address" name="email-address" />
+                <div class="required-fields">
+                    <div>
+                      <span class="required" id="required">*</span>
+                      <?php 
+                      if($emailErr) {
+                      ?>
+                      <span class="required"><?php echo $emailErr?></span> 
+                      <?php
+                      }
+                      ?>
+                    </div>
+                    <input type="text" id="email-address" name="email-address" />
+                </div>
               </div>
               <h2>Telephone Number</h2>
               <div class="personal-data-left-field">
                 <input type="text" id="telephone-number" name="telephone-number" placeholder="Country Code + Area Code + Tel No." />
               </div>
-              <h2>Father</h2>
+              <h2>Father's Name</h2>
               <div class="personal-data-left-fields">
                 <input type="text" id="father-last-name" name="father-last-name" placeholder="Last name" />
                 <input type="text" id="father-first-name" name="father-first-name" placeholder="First name" />
@@ -212,7 +406,7 @@
                     <input type="date" id="child3-date-of-birth" name="child3-date-of-birth" />
                   </div>
                 </div>
-              </div>
+     </div>
               <div>
                 <div class="children-field">
                   <label>(4)</label>
@@ -323,7 +517,7 @@
                 <label for="flexi-no">No</label>
               </div>
             </div>
-            <h2>Non-Working Spoud (NWS)</h2>
+            <h2>Non-Working Spouse (NWS)</h2>
             <div class="non-working-spouse-fields">
               <input type="text" id="ss-ref-no" name="ss-ref-no" placeholder="SS No./Common Reference No. of Working Spouse" />
               <input type="text" id="monthly-income" name="monthly-income" placeholder="Monthly Income of Working Spouse (P)" />
@@ -402,12 +596,12 @@
             </div>
             <div class="ss-form-radio">
               <div>
-                  <input type="radio" id="flexi-fund-approved" name="flex-fund-application" value="appoved" />
+                  <input type="radio" id="flexi-fund-approved" name="flexi-fund-application" value="approved" />
                   <label for="flexi-fund-application">Approved</label>
               </div>
               <div>
-                  <input type="radio" id="flexi-fund-disapproved" name="flex-fund-applicatino" value="disappoved" />
-                  <label for="flexi-fund-application">Disapproved</label>
+                  <input type="radio" id="flexi-fund-disapproved" name="flexi-fund-application" value="denied" />
+                  <label for="flexi-fund-application">Denied</label>
               </div>
             </div>
             <div>
